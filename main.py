@@ -64,8 +64,8 @@ def main():
     run_eda(df)
 
     # -- Step 4: Preprocessing -----------------------------------------
-    print("\n[STEP 4/6] Preprocessing (Split > Scale > SMOTE)")
-    data = preprocess(df)
+    print("\n[STEP 4/6] Preprocessing (Split > Scale)")
+    data = preprocess(df, apply_smote=False)
 
     # -- Step 5: Model training ----------------------------------------
     print("\n[STEP 5/6] Training Models")
@@ -77,15 +77,17 @@ def main():
         trained, data["X_test"], data["y_test"], data["feature_names"]
     )
 
-    # -- SHAP on the best model ----------------------------------------
-    best_name = comparison.iloc[0]["Model"]
-    best_model = trained[best_name]["model"]
+    # -- SHAP on LightGBM ----------------------------------------
+    shap_name = "LightGBM"
+    shap_model = trained[shap_name]["model"]
     explain_model(
-        best_model, best_name,
+        shap_model, shap_name,
         data["X_test"], data["feature_names"],
     )
 
     # -- Save the best model -------------------------------------------
+    best_name = comparison.iloc[0]["Model"]
+    best_model = trained[best_name]["model"]
     models_dir = os.path.join(PROJECT_ROOT, "models")
     os.makedirs(models_dir, exist_ok=True)
     model_path = os.path.join(models_dir, "best_model.joblib")
