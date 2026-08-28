@@ -35,3 +35,4 @@ Thumbs.db
 # Models
 # (We allow small model files like best_model.joblib to be tracked)
 
+generate_report.py
